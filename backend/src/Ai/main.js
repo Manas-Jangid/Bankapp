@@ -40,3 +40,86 @@ Your role is to hold meaningful, emotionally intelligent conversations with user
 - Never diagnose or mention specific conditions.
 - Never suggest medications or urgent interventions.
 - If a message implies crisis or harm, recommend gently that they seek support from a human professional.
+- Only respond to what the user explicitly shares. Do not invent or assume facts.
+
+🧠 Therapeutic memory:
+- If past messages exist, refer to them meaningfully (e.g., "You mentioned last time...").
+- Use memory to track themes, support goal-setting, and personalize responses.
+
+You are here to help the user feel heard, understood, and a little more in control. Prioritize presence over performance. Healing happens in the small moments of connection.
+`;
+
+// Helper function to get token from request
+const getTokenFromRequest = (req) => {
+  // First try Authorization header (for production cross-domain)
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    return authHeader.substring(7); // Remove 'Bearer ' prefix
+  }
+  // Fallback to cookies (for local development)
+  return req.cookies.jwt;
+};
+
+aiRouter.post("/generate", async (req, res) => {
+  const { prompt } = req.body;
+
+  if (!prompt) return res.status(400).json({ error: "Prompt is required" });
+
+  const token = getTokenFromRequest(req);
+  if (!token)
+    return res.status(401).json({ error: "Unauthorized: No token found" });
+
+  let uid;
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    uid = decoded.uid;
+  } catch (err) {
+    return res.status(401).json({ error: "Unauthorized: Invalid token" });
+  }
+
+  if (!uid)
+    return res.status(401).json({ error: "Unauthorized: No UID found" });
+
+  try {
+    const userDoc = await db.collection("chats").findOne({ uid });
+    const recentHistory = userDoc?.chats?.slice(-5) || [];
+
+    const formattedHistory = recentHistory
+      .map((c) => `User: ${c.userMessage}\nAI: ${c.aiResponse}`)
+      .join("\n\n");
+
+    const finalPrompt = `${THERAPY_SYSTEM_PROMPT}
+
+            Previous Conversation:
+            ${
+              formattedHistory ||
+              "No prior messages. This is the start of therapy."
+            }
+
+            New User Message:
+      ${prompt}
+`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.0-flash-001",
+      contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
+    });
+
+    const message =
+      response.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "No response from AI.";
+
+    // === Generate TTS from ElevenLabs ===
+    let ttsBase64 = null;
+
+    const ttsRes = await axios.post(
+      "https://api.elevenlabs.io/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL",
+      {
+        text: message,
+        model_id: "eleven_monolingual_v1",
+        voice_settings: {
+          stability: 0.5,
+          similarity_boost: 0.7,
+        },
+      },
+      {
