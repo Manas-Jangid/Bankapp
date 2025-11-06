@@ -123,3 +123,86 @@ aiRouter.post("/generate", async (req, res) => {
         },
       },
       {
+        headers: {
+          "xi-api-key": process.env.ELEVEN_LABS_API_KEY,
+          "Content-Type": "application/json",
+        },
+        responseType: "arraybuffer",
+        validateStatus: () => true,
+      }
+    );
+
+    const contentType = ttsRes.headers["content-type"];
+    if (contentType.includes("application/json")) {
+      const errorJson = JSON.parse(Buffer.from(ttsRes.data).toString("utf-8"));
+      const errorCode = errorJson?.error || errorJson?.detail?.code || "";
+
+      if (errorCode === "quota_exceeded") {
+        console.warn("TTS quota exceeded");
+        ttsQuotaExceeded = true;
+      }
+    } else {
+      // TTS succeeded
+      const ttsBuffer = Buffer.from(ttsRes.data);
+      ttsBase64 = `data:audio/mpeg;base64,${ttsBuffer.toString("base64")}`;
+    }
+
+    // === Respond to frontend ===
+    res.json({
+      success: true,
+      aiMessage: message,
+      ttsAudio: ttsBase64 || null,
+    });
+
+    // === Save chat ===
+    await saveChat(db, {
+      uid,
+      userMessage: prompt,
+      aiResponse: message,
+    });
+  } catch (error) {
+    console.error("Error generating AI+TTS response:", error);
+    res.status(500).json({
+      error: "AI or TTS generation failed",
+      ttsQuotaExceeded: false,
+    });
+  }
+});
+
+aiRouter.post("/progress", async (req, res) => {
+  const token = getTokenFromRequest(req);
+  if (!token) {
+    return res.status(401).json({ error: "Unauthorized: No token found" });
+  }
+
+  let uid;
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    uid = decoded.uid;
+  } catch (err) {
+    return res.status(401).json({ error: "Unauthorized: Invalid token" });
+  }
+
+  if (!uid) {
+    return res.status(401).json({ error: "Unauthorized: No UID found" });
+  }
+
+  try {
+    // === 1. Fetch the single user chat document
+    const userDoc = await db.collection("chats").findOne({ uid });
+
+    if (!userDoc || !userDoc.chats || userDoc.chats.length === 0) {
+      return res.status(404).json({ error: "No chats found for this user." });
+    }
+
+    const chats = userDoc.chats;
+
+    // === 2. Format chat history for Gemini
+    const chatHistory = chats
+      .map((c) => `User: ${c.userMessage}\nAI: ${c.aiResponse}`)
+      .join("\n\n");
+
+    const evaluationPrompt = `
+      You are an AI therapist assistant. Given the following chat history between a user and an AI therapist, evaluate the user's progress in these areas:
+      1. Emotional regulation (scale 1-10)
+      2. Self-awareness (scale 1-10)
