@@ -206,3 +206,71 @@ aiRouter.post("/progress", async (req, res) => {
       You are an AI therapist assistant. Given the following chat history between a user and an AI therapist, evaluate the user's progress in these areas:
       1. Emotional regulation (scale 1-10)
       2. Self-awareness (scale 1-10)
+      3. Coping skills development (scale 1-10)
+      4. Goal achievement (scale 1-10)
+      5. Overall wellbeing (scale 1-10)
+
+      Provide a brief assessment of current state and improvement areas. Format this as JSON at the end of your response like:
+      {
+        "emotionalRegulation": 7,
+        "selfAwareness": 8,
+        "copingSkills": 6,
+        "goalAchievement": 5,
+        "overallWellbeing": 7,
+        "assessment": "User shows improved emotional awareness but continues to struggle with implementing coping strategies during high-stress situations."
+      }
+
+      Chat history:
+      ${chatHistory}
+    `;
+
+    // === 3. Ask Gemini to evaluate the progress
+    const geminiRes = await ai.models.generateContent({
+      model: "gemini-2.0-flash-001",
+      contents: [{ role: "user", parts: [{ text: evaluationPrompt }] }],
+    });
+
+    const geminiText =
+      geminiRes.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+    // === 4. Extract JSON from Gemini response
+    const jsonMatch = geminiText.match(/\{[\s\S]*?\}/);
+    let progressData = null;
+    if (jsonMatch) {
+      try {
+        progressData = JSON.parse(jsonMatch[0]);
+      } catch (e) {
+        console.error("Failed to parse Gemini JSON:", e);
+      }
+    }
+
+    if (!progressData) {
+      return res
+        .status(500)
+        .json({ error: "Could not extract progress data from Gemini." });
+    }
+
+    // === 5. Update the user's document
+    await db.collection("chats").updateOne(
+      { uid },
+      {
+        $set: { progressData },
+        $push: {
+          progressHistory: {
+            ...progressData,
+            timestamp: new Date(),
+          },
+        },
+      }
+    );
+
+    // === 6. Send response
+    res.json({
+      success: true,
+      progressData,
+    });
+  } catch (error) {
+    console.error("Error in /progress:", error);
+    res.status(500).json({ error: "Failed to evaluate progress." });
+  }
+});
