@@ -31,3 +31,37 @@ authRouter.post("/signup", async (req, res) => {
     const token = jwt.sign({ uid: customID, email }, process.env.JWT_SECRET, {
       expiresIn: "7d",
     });
+    res.cookie("jwt", token, cookieConfig);
+
+    res.status(200).json({
+      message: "Sign-up successful",
+      user: userRecord,
+      customID,
+      token, // Added: Return JWT token in response body
+      success: true,
+    });
+  } catch (error) {
+    console.error("Error signing up:", error);
+    res.status(500).json({ error: "Sign-up failed", details: error.message });
+  }
+});
+
+authRouter.post("/signin", async (req, res) => {
+  try {
+    console.log("Signin request received:", req.body);
+
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: "Email is required" });
+    }
+
+    const userRecord = await auth.getUserByEmail(email);
+    const customID = userRecord.uid;
+
+    console.log("User found with UID:", customID);
+
+    // Set cookies
+    res.cookie("email", email, cookieConfig);
+    res.cookie("uid", customID, cookieConfig);
+
+    const token = jwt.sign({ uid: customID, email }, process.env.JWT_SECRET, {
