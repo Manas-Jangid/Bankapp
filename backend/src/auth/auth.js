@@ -65,3 +65,30 @@ authRouter.post("/signin", async (req, res) => {
     res.cookie("uid", customID, cookieConfig);
 
     const token = jwt.sign({ uid: customID, email }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
+    res.cookie("jwt", token, cookieConfig);
+
+    console.log("Cookies set for signin");
+
+    res.status(200).json({
+      message: "Sign-in success",
+      user: userRecord,
+      customID,
+      token, // Added: Return JWT token in response body
+      success: true,
+    });
+  } catch (error) {
+    console.error("Error signing in:", error);
+    res.status(500).json({ error: "Sign-in failed", details: error.message });
+  }
+});
+
+authRouter.get("/check", protectRoute, async (req, res) => {
+  try {
+    res.status(200).json(req.user);
+  } catch (error) {
+    console.log("error in checkAuth controller", error.message);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
