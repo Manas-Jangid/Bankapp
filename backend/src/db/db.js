@@ -9,3 +9,13 @@ const client = new MongoClient(uri, {
     serverApi: {
         version: ServerApiVersion.v1,
         strict: true,
+        deprecationErrors: true,
+    }
+});
+
+let db = null;
+
+async function connectDB() {
+    try {
+        await client.connect();
+        db = client.db(); 
