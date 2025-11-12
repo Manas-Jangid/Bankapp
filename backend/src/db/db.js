@@ -19,3 +19,12 @@ async function connectDB() {
     try {
         await client.connect();
         db = client.db(); 
+        await db.command({ ping: 1 });
+        console.log("MongoDB connected!");
+    } catch (error) {
+        console.error("MongoDB connection error:", error);
+        process.exit(1);
+    }
+}
+
+export { connectDB, db, client };
