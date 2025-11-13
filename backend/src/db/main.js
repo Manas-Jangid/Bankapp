@@ -5,3 +5,13 @@ export async function saveChat(db, { uid, userMessage, aiResponse }) {
     aiResponse,
     timestamp: new Date(),
   };
+
+  await db.collection("chats").updateOne(
+    { uid },
+    {
+      $push: { chats: chat },
+      $setOnInsert: { uid }, // ensures UID is set if doc is created
+    },
+    { upsert: true }
+  );
+}
