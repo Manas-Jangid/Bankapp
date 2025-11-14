@@ -15,3 +15,9 @@ export async function saveChat(db, { uid, userMessage, aiResponse }) {
     { upsert: true }
   );
 }
+
+// Get all chats for a given UID (or return empty array)
+export async function getChatsByUid(db, uid) {
+  const userDoc = await db.collection("chats").findOne({ uid });
+  return userDoc?.chats || [];
+}
