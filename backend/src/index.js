@@ -22,3 +22,13 @@ app.use(
 
 app.use("/api/auth", authRouter);
 app.use("/api/ai", aiRouter);
+
+connectDB()
+  .then(() => {
+    app.listen(3001, () => {
+      console.log("server running on port 3001");
+    });
+  })
+  .catch((err) => {
+    console.error("Failed to connect to MongoDB. Server not started.");
+  });
