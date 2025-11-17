@@ -11,3 +11,15 @@ export const protectRoute = async (req, res, next) => {
     }
     // Fallback to cookies (for local development)
     else if (req.cookies.jwt) {
+      token = req.cookies.jwt;
+    }
+
+    if (!token) {
+      return res.status(401).json({ msg: "unauthorized - No token provided" });
+    }
+
+    // Verify your own JWT
+    let decoded;
+    try {
+      decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (err) {
