@@ -23,3 +23,13 @@ export const protectRoute = async (req, res, next) => {
     try {
       decoded = jwt.verify(token, process.env.JWT_SECRET);
     } catch (err) {
+      return res.status(401).json({ msg: "unauthorized - invalid token" });
+    }
+
+    req.user = decoded;
+    next();
+  } catch (error) {
+    console.log("error:", error.message);
+    return res.status(500).json({ msg: "server error" });
+  }
+};
