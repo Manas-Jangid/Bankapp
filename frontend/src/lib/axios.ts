@@ -25,3 +25,14 @@ axiosInstance.interceptors.request.use(
 
 // Response interceptor to handle token expiration
 axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Token expired or invalid - clear localStorage and redirect to login
+      localStorage.removeItem("jwt_token");
+      localStorage.removeItem("user_uid");
+      window.location.href = "/SignIn";
+    }
+    return Promise.reject(error);
+  }
+);
