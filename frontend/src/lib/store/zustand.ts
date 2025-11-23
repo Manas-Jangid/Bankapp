@@ -103,3 +103,75 @@ export const useStore = create<StoreState>((set, get) => ({
         localStorage.setItem("jwt_token", res.data.token);
         localStorage.setItem("user_uid", res.data.customID);
       }
+
+      set({ authUser: res.data.user, uid: res.data.customID });
+      toast.success("Account created successfully!", {
+        position: "top-right",
+        autoClose: 2000,
+        pauseOnHover: false,
+      });
+    } catch (error) {
+      console.error("Sign up error:", error);
+      toast.error("Error signing up. Try again.");
+    } finally {
+      set({ isSigningUp: false });
+    }
+  },
+
+  signIn: async ({ email, password }) => {
+    set({ isLoggingIn: true });
+    try {
+      const res = await axiosInstance.post("/auth/signin", { email, password });
+
+      // Store token and uid in localStorage
+      if (res.data.token && res.data.customID) {
+        localStorage.setItem("jwt_token", res.data.token);
+        localStorage.setItem("user_uid", res.data.customID);
+      }
+
+      set({ authUser: res.data.user, uid: res.data.customID });
+      toast.success("Logged in successfully!");
+    } catch (error) {
+      console.error("Sign in error:", error);
+      toast.error("Login failed. Check credentials.");
+    } finally {
+      set({ isLoggingIn: false });
+    }
+  },
+
+  sendMessageToAI: async ({ message }) => {
+    set({ aiLoading: true, aiError: null, userInput: message });
+
+    try {
+      const res = await axiosInstance.post("/ai/generate", { prompt: message });
+      const { aiMessage, ttsAudio } = res.data || {};
+      const { useBrowserTTS } = get();
+
+      if (aiMessage) {
+        set({ aiResponse: aiMessage });
+
+        if (!ttsAudio && !useBrowserTTS) {
+          toast.info(
+            "No voice response. You can enable browser voice from the sidebar."
+          );
+        }
+
+        // ✅ ElevenLabs succeeded
+        if (ttsAudio) {
+          try {
+            const audio = new Audio(ttsAudio);
+            await audio.play();
+          } catch (err) {
+            console.error("Audio playback failed:", err);
+          }
+
+          // ✅ ElevenLabs failed → use browser fallback if toggle is on
+        } else if (useBrowserTTS) {
+          const synth = window.speechSynthesis;
+          if (synth) {
+            const speak = () => {
+              const utterance = new SpeechSynthesisUtterance(aiMessage);
+              utterance.lang = "en-US";
+              utterance.pitch = 1.1;
+              utterance.rate = 0.95;
+              utterance.volume = 1;
