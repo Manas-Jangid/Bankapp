@@ -175,3 +175,61 @@ export const useStore = create<StoreState>((set, get) => ({
               utterance.pitch = 1.1;
               utterance.rate = 0.95;
               utterance.volume = 1;
+
+              const voices = synth.getVoices();
+              const preferredVoice =
+                voices.find((v) =>
+                  /(Google\sUS\sEnglish|Jenny|Samantha|Karen|Zira|female)/i.test(
+                    v.name
+                  )
+                ) ||
+                voices.find((v) => /en-US/i.test(v.lang)) ||
+                voices[0];
+
+              if (preferredVoice) utterance.voice = preferredVoice;
+
+              synth.cancel();
+              synth.speak(utterance);
+            };
+
+            if (synth.getVoices().length > 0) {
+              speak();
+            } else {
+              synth.addEventListener("voiceschanged", speak, { once: true });
+            }
+          }
+        }
+
+        return aiMessage;
+      } else {
+        set({ aiError: res.data.error || "Unknown error" });
+        toast.error("AI failed to respond.");
+        return null;
+      }
+    } catch (error: any) {
+      set({ aiError: error.message });
+      toast.error("AI error: " + error.message);
+      return null;
+    } finally {
+      set({ aiLoading: false });
+    }
+  },
+
+  getProgressData: async () => {
+    try {
+      const res = await axiosInstance.post("/ai/progress");
+      if (res.data?.progressData) {
+        set({ progressData: res.data.progressData });
+        toast.success("Progress data loaded!");
+        return res.data.progressData;
+      } else {
+        toast.error("No progress data found.");
+        return null;
+      }
+    } catch (error) {
+      console.error("Progress fetch failed:", error);
+      toast.error("Unable to fetch progress.");
+      return null;
+    }
+  },
+}));
