@@ -95,3 +95,34 @@ function ParallaxText({
             {children}{" "}
           </span>
         ))}
+      </motion.div>
+    </div>
+  );
+}
+
+export function VelocityScroll({
+  defaultVelocity = 5,
+  numRows = 2,
+  children,
+  className,
+  ...props
+}: VelocityScrollProps) {
+  return (
+    <div
+      className={cn(
+        "relative w-full text-4xl font-bold tracking-[-0.02em] md:text-7xl md:leading-[5rem]",
+        className,
+      )}
+      {...props}
+    >
+      {Array.from({ length: numRows }).map((_, i) => (
+        <ParallaxText
+          key={i}
+          baseVelocity={defaultVelocity * (i % 2 === 0 ? 1 : -1)}
+        >
+          {children}
+        </ParallaxText>
+      ))}
+    </div>
+  );
+}
