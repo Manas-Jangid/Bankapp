@@ -20,3 +20,11 @@ export const ScrollProgress = React.forwardRef<
         className,
       )}
       style={{
+        scaleX: scrollYProgress,
+      }}
+      {...props}
+    />
+  );
+});
+
+ScrollProgress.displayName = "ScrollProgress";
