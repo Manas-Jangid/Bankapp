@@ -11,3 +11,8 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
         className
       )}
       {...props}
+    />
+  )
+}
+
+export { Textarea }
