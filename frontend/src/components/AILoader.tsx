@@ -13,3 +13,19 @@ export default function AILoader() {
           duration: 0.8,
           ease: "easeInOut",
           delay: 0,
+        }}
+      />
+      <motion.span
+        className="h-3 w-3 rounded-full bg-accent"
+        animate={{ y: [0, -6, 0] }}
+        transition={{
+          repeat: Infinity,
+          duration: 0.8,
+          ease: "easeInOut",
+          delay: 0.2,
+        }}
+      />
+      <motion.span
+        className="h-3 w-3 rounded-full bg-accent"
+        animate={{ y: [0, -6, 0] }}
+        transition={{
