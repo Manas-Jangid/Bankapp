@@ -29,3 +29,15 @@ export default function AILoader() {
         className="h-3 w-3 rounded-full bg-accent"
         animate={{ y: [0, -6, 0] }}
         transition={{
+          repeat: Infinity,
+          duration: 0.8,
+          ease: "easeInOut",
+          delay: 0.4,
+        }}
+      />
+      <p className="ml-2 text-sm text-muted-foreground italic">
+        Thera is thinking...
+      </p>
+    </div>
+  );
+}
