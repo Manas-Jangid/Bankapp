@@ -120,3 +120,85 @@ const ChatInput = () => {
                      gap-3 sm:gap-4 md:gap-4"
       >
         {/* Button Controls */}
+        <div
+          className="flex flex-col items-center 
+                       gap-2 sm:gap-3"
+        >
+          <div
+            className="flex justify-center 
+                         gap-3 sm:gap-4 md:gap-6"
+          >
+            {/* Voice Input Button */}
+            <Button
+              size="icon"
+              variant="ghost"
+              className={`rounded-full border shadow-md bg-muted 
+                         transition-all duration-300
+                         h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16
+                         ${
+                           isListening
+                             ? "bg-green-600 animate-pulse border-green-300 ring-2 ring-green-400/40 scale-110"
+                             : "hover:scale-105 active:scale-95"
+                         }`}
+              onClick={isListening ? undefined : startVoiceInput}
+              disabled={isListening}
+            >
+              <Mic className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 text-white" />
+            </Button>
+
+            {/* Keyboard Toggle Button */}
+            <Button
+              size="icon"
+              variant="ghost"
+              className={`rounded-full border shadow-md bg-muted 
+                         transition-all duration-300
+                         h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16
+                         hover:scale-105 active:scale-95
+                         ${
+                           showTextarea
+                             ? "bg-accent text-background ring-2 ring-accent/30"
+                             : "hover:bg-muted/70"
+                         }`}
+              onClick={() => setShowTextarea((prev) => !prev)}
+            >
+              <Keyboard className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7" />
+            </Button>
+          </div>
+
+          {/* Voice Status Indicator */}
+          <AnimatePresence>
+            {isListening && (
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                className="flex items-center gap-2"
+              >
+                <div className="flex gap-1">
+                  <div
+                    className="w-1 h-1 bg-green-400 rounded-full animate-bounce"
+                    style={{ animationDelay: "0ms" }}
+                  />
+                  <div
+                    className="w-1 h-1 bg-green-400 rounded-full animate-bounce"
+                    style={{ animationDelay: "150ms" }}
+                  />
+                  <div
+                    className="w-1 h-1 bg-green-400 rounded-full animate-bounce"
+                    style={{ animationDelay: "300ms" }}
+                  />
+                </div>
+                <span className="text-xs sm:text-sm text-green-400 font-medium">
+                  Listening...
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Text Input Area */}
+        <AnimatePresence>
+          {showTextarea && (
+            <motion.div
+              key="textarea"
+              initial={{ opacity: 0, y: 20, height: 0 }}
