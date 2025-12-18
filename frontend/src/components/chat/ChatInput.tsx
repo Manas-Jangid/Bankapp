@@ -202,3 +202,70 @@ const ChatInput = () => {
             <motion.div
               key="textarea"
               initial={{ opacity: 0, y: 20, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: 20, height: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="flex flex-col 
+                        gap-2 sm:gap-3 md:gap-4"
+            >
+                      <Textarea
+                      placeholder="Share how you feel today..."
+                      className="w-full 
+                            text-sm sm:text-base 
+                            border-muted shadow-sm bg-muted/20 
+                            text-muted-foreground 
+                            focus:ring-2 focus:ring-accent 
+                            resize-none rounded-xl 
+                            transition-all duration-300
+                            min-h-[40px] sm:min-h-[40px] md:min-h-[40px]
+                            px-3 py-3 sm:px-4 sm:py-4 md:px-5 md:py-4"
+                      rows={1}
+                      value={userInput}
+                      onChange={(e) => setUserInput(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      />
+
+                      {/* Send Button */}
+              <div className="flex justify-between items-center">
+                {/* Character count (mobile friendly) */}
+                <span
+                  className="text-xs text-muted-foreground/60 
+                               hidden sm:block"
+                >
+                  {userInput.length} characters
+                </span>
+
+                {/* Send Button */}
+                <motion.div
+                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ scale: 1.03 }}
+                  className="ml-auto"
+                >
+                  <Button
+                    onClick={handleSubmit}
+                    disabled={!userInput.trim()}
+                    className="flex items-center 
+                              gap-2 sm:gap-3
+                              px-4 py-2 sm:px-6 sm:py-3 md:px-8 md:py-3
+                              text-sm sm:text-base
+                              bg-accent text-background 
+                              hover:bg-accent/90 
+                              disabled:opacity-50 disabled:cursor-not-allowed
+                              shadow-md rounded-full 
+                              transition-all duration-200
+                              min-w-[80px] sm:min-w-[100px]"
+                  >
+                    <SendHorizonal className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5" />
+                    <span className="hidden xs:inline">Send</span>
+                  </Button>
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+};
+
+export default ChatInput;
