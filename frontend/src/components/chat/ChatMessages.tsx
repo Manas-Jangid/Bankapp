@@ -107,3 +107,38 @@ const ChatMessages = () => {
       })}
 
       {aiLoading && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="flex justify-start w-full"
+        >
+          <div
+            className="bg-muted rounded-2xl 
+                         px-3 py-2 
+                         sm:px-4 sm:py-3 
+                         md:px-4 md:py-3 
+                         shadow-sm hover:shadow-md transition-shadow duration-200
+                         text-primary 
+                         text-xs 
+                         sm:text-sm 
+                         md:text-base
+                         max-w-[95%] 
+                         xs:max-w-[90%] 
+                         sm:max-w-[85%] 
+                         md:max-w-[75%] 
+                         lg:max-w-[70%] 
+                         xl:max-w-[65%]"
+          >
+            <AILoader />
+          </div>
+        </motion.div>
+      )}
+
+      {/* Spacer for bottom padding on mobile */}
+      <div className="h-4 sm:h-6 md:h-8 flex-shrink-0" />
+    </div>
+  );
+};
+
+export default ChatMessages;
