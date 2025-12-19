@@ -63,3 +63,47 @@ const ChatMessages = () => {
             </p>
           </div>
         </motion.div>
+      )}
+
+      {messages.map((msg, idx) => {
+        const isUser = msg.sender === "user";
+        return (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            className={`w-full flex ${
+              isUser ? "justify-end" : "justify-start"
+            }`}
+          >
+            <div
+              className={`rounded-2xl 
+                         px-3 py-2 
+                         sm:px-4 sm:py-3 
+                         md:px-5 md:py-3 
+                         shadow-md hover:shadow-lg transition-shadow duration-200
+                         max-w-[95%] 
+                         xs:max-w-[90%] 
+                         sm:max-w-[85%] 
+                         md:max-w-[75%] 
+                         lg:max-w-[70%] 
+                         xl:max-w-[65%]
+                         text-xs 
+                         sm:text-sm 
+                         md:text-base 
+                         lg:text-base
+                         tracking-wide leading-relaxed whitespace-pre-line
+                         break-words ${
+                           isUser
+                             ? "bg-accent text-background rounded-br-sm ml-auto"
+                             : "bg-muted text-primary rounded-bl-sm mr-auto"
+                         }`}
+            >
+              {msg.text}
+            </div>
+          </motion.div>
+        );
+      })}
+
+      {aiLoading && (
