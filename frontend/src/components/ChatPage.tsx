@@ -16,3 +16,21 @@ function ChatPage() {
                        scrollbar-thin 
                        scrollbar-thumb-muted 
                        scrollbar-track-background
+                       pb-4 sm:pb-6 md:pb-8"
+        >
+          <ChatMessages />
+        </div>
+
+        {/* Gradient fade at bottom for better visual separation */}
+        <div
+          className="absolute 
+                       bottom-0 left-0 right-0 
+                       h-4 sm:h-6 md:h-8
+                       bg-gradient-to-t 
+                       from-background/80 
+                       to-transparent 
+                       pointer-events-none"
+        />
+      </div>
+
+      {/* Input Container - Fixed at bottom */}
