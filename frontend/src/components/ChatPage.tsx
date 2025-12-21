@@ -34,3 +34,18 @@ function ChatPage() {
       </div>
 
       {/* Input Container - Fixed at bottom */}
+      <div
+        className="flex-shrink-0 
+                     relative 
+                     z-10
+                     border-t border-border/50
+                     shadow-lg shadow-black/5
+                     backdrop-blur-sm"
+      >
+        <ChatInput />
+      </div>
+    </div>
+  );
+}
+
+export default ChatPage;
