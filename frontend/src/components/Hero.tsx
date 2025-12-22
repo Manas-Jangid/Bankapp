@@ -125,3 +125,88 @@ function Hero() {
             journey to a healthier mind with intelligent conversations, guided
             reflections, and progress tracking. Your path to mental wellness
             starts here. 💙
+          </TextAnimate>
+        </div>
+      </motion.section>
+
+      {/* Why Mentalist Section */}
+      <section className="min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 lg:px-12 bg-background text-center py-16 sm:py-20">
+        <div className="max-w-6xl w-full">
+          <TextAnimate
+            as="h2"
+            by="text"
+            animation="fadeIn"
+            duration={1.2}
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary"
+          >
+            Why Mentalist?
+          </TextAnimate>
+
+          {/* Features Grid */}
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {[
+              {
+                title: "AI-Powered Therapy",
+                icon: "💡",
+                desc: "Personalized mental health support.",
+              },
+              {
+                title: "24/7 Availability",
+                icon: "⏳",
+                desc: "Support anytime, anywhere.",
+              },
+              {
+                title: "Privacy Focused",
+                icon: "🔒",
+                desc: "End-to-end encrypted conversations.",
+              },
+              {
+                title: "Guided Reflections",
+                icon: "📖",
+                desc: "Journaling & mindfulness exercises.",
+              },
+              {
+                title: "Progress Tracking",
+                icon: "📊",
+                desc: "Monitor your emotional journey.",
+              },
+              {
+                title: "No Judgment",
+                icon: "🤍",
+                desc: "A safe space for healing.",
+              },
+            ].map((feature, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                className="flex flex-col items-center p-6 sm:p-8 bg-muted rounded-xl shadow-lg"
+              >
+                <div className="text-3xl sm:text-4xl">{feature.icon}</div>
+                <h3 className="mt-3 sm:mt-4 text-lg sm:text-xl font-semibold text-primary">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm sm:text-base text-secondary-foreground text-center">
+                  {feature.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Velocity Scroll */}
+      <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-background py-4 sm:py-12">
+        <VelocityScroll
+          defaultVelocity={2}
+          numRows={2}
+          className="text-xl sm:text-xl md:text-2xl font-semibold text-primary opacity-80 tracking-wide"
+        >
+          {[
+            "Mindfulness.",
+            "Healing.",
+            "Wellness.",
+            "Balance.",
+            "Growth.",
