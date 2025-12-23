@@ -210,3 +210,73 @@ function Hero() {
             "Wellness.",
             "Balance.",
             "Growth.",
+            "Reflection.",
+            "Resilience.",
+            "Compassion.",
+            "Clarity.",
+          ].map((word, index) => (
+            <span key={index} className="mx-4">
+              {word}
+            </span>
+          ))}
+        </VelocityScroll>
+
+        {/* Gradient Overlays */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background to-transparent"></div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background to-transparent"></div>
+      </div>
+
+      <section className="min-h-[60vh] sm:min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 md:px-8 lg:px-12 bg-background text-center relative w-full py-16 sm:py-20">
+        <div className="max-w-4xl w-full">
+          {/* Animated Heading */}
+          <TextAnimate
+            as="h2"
+            by="text"
+            animation="fadeIn"
+            duration={1.2}
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary"
+          >
+            Get Started with Mentalist
+          </TextAnimate>
+
+          {/* Subheading */}
+          <TextAnimate
+            as="p"
+            by="word"
+            animation="slideUp"
+            duration={1.5}
+            delay={0.3}
+            className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-secondary-foreground leading-relaxed max-w-3xl mx-auto"
+          >
+            Begin your journey to a healthier mind today. Experience AI-powered
+            support, personalized insights, and secure conversations—all in a
+            judgment-free space.
+          </TextAnimate>
+
+          {/* Call to Action Button */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="mt-8 sm:mt-12 flex justify-center"
+          >
+            <Button
+              className="rounded-full px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300"
+              onClick={handleClick}
+            >
+              <span className="inline-flex items-center dark:text-primary-foreground">
+                Get Started Now
+              </span>
+            </Button>
+          </motion.div>
+        </div>
+
+        {/* Decorative Background Elements */}
+        <div className="absolute inset-0 -z-10 flex justify-center items-center">
+          <div className="size-[80vw] sm:size-[70vw] md:size-[60vw] lg:size-[50vw] bg-gradient-to-r from-primary/20 via-secondary/10 to-accent/20 rounded-full blur-3xl opacity-50"></div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default Hero;
