@@ -99,3 +99,72 @@ function SidebarContent({
             </Button>
           ))}
         </nav>
+
+        <div className="pt-4 border-t border-border">
+          <Button
+            onClick={() => {
+              toggleTheme();
+              onItemClick?.();
+            }}
+            variant="ghost"
+            className="flex items-center gap-3 w-full justify-start text-sm"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+            {theme === "dark" ? "Light Mode" : "Dark Mode"}
+          </Button>
+        </div>
+      </div>
+
+      {/* Voice Engine Control */}
+      <div className="mt-auto pt-6 border-t border-border">
+        <div className="flex items-center justify-between text-sm">
+          <span className="flex items-center gap-2 text-muted-foreground">
+            {useBrowserTTS ? (
+              <Volume2 className="h-4 w-4" />
+            ) : (
+              <VolumeX className="h-4 w-4" />
+            )}
+            Voice Engine
+          </span>
+          <Switch checked={useBrowserTTS} onCheckedChange={setUseBrowserTTS} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Sidebar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const router = useRouter();
+  const useBrowserTTS = useStore((state) => state.useBrowserTTS);
+  const setUseBrowserTTS = useStore((state) => state.setUseBrowserTTS);
+
+  const [uid, setUid] = useState<string | null>(null);
+
+  useEffect(() => {
+    const cookieUid = Cookies.get("uid");
+    setUid(cookieUid || null);
+  }, []);
+
+  const closeSidebar = () => setIsOpen(false);
+
+  // Close sidebar when clicking outside on desktop
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (isOpen && window.innerWidth >= 1024) {
+        const sidebar = document.querySelector(".desktop-sidebar");
+        const toggle = document.querySelector(".desktop-toggle");
+
+        if (
+          sidebar &&
+          toggle &&
+          !sidebar.contains(event.target as Node) &&
+          !toggle.contains(event.target as Node)
+        ) {
+          setIsOpen(false);
+        }
