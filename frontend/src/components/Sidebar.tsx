@@ -168,3 +168,59 @@ function Sidebar() {
         ) {
           setIsOpen(false);
         }
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div className="drawer z-40 sticky top-0">
+      <input
+        id="my-drawer"
+        type="checkbox"
+        className="drawer-toggle"
+        checked={isOpen}
+        onChange={() => setIsOpen(!isOpen)}
+      />
+      <div className="drawer-content p-4">
+        <label
+          htmlFor="my-drawer"
+          className="btn btn-ghost bg-muted text-primary drawer-button hover:bg-muted/80 desktop-toggle"
+        >
+          <PanelLeft className="h-5 w-5" />
+        </label>
+      </div>
+
+      <div className="drawer-side pointer-events-none">
+        <label
+          htmlFor="my-drawer"
+          aria-label="close sidebar"
+          className={clsx(
+            "drawer-overlay transition-all",
+            isOpen ? "pointer-events-auto" : "pointer-events-none"
+          )}
+        />
+        <div
+          className={clsx(
+            "menu bg-background text-text min-h-full w-80 p-6 space-y-6 shadow-xl border-r border-border backdrop-blur-md transition-transform duration-300 flex flex-col justify-between desktop-sidebar",
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          )}
+        >
+          <SidebarContent
+            uid={uid}
+            router={router}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            useBrowserTTS={useBrowserTTS}
+            setUseBrowserTTS={setUseBrowserTTS}
+            onItemClick={closeSidebar}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Sidebar;
