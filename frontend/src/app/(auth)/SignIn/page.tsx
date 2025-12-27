@@ -73,3 +73,54 @@ export default function SignInPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!email || !password) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
+    try {
+      console.log("Starting sign in...");
+      await signIn({ email, password });
+      // Clear form on successful sign in
+      setEmail("");
+      setPassword("");
+    } catch (error) {
+      console.error("Sign in error:", error);
+      // Error handling is done in the store
+    }
+  };
+
+  // Show loading while checking existing auth or during sign in
+  if (isCheckingAuth || isLoggingIn) {
+    return <Loader />;
+  }
+
+  return (
+    <div className="relative flex items-center justify-center min-h-screen bg-background p-4 sm:p-6 lg:p-8">
+      <ToastContainer />
+      <Pointer>
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-6 sm:w-8 sm:h-8 rounded-full"
+          style={{
+            backgroundColor: "var(--accent)",
+            boxShadow: "0 0 12px var(--accent)",
+          }}
+        />
+      </Pointer>
+
+      <Card className="w-full max-w-sm sm:max-w-md lg:max-w-lg shadow-xl border-none bg-muted/50 backdrop-blur-lg">
+        <CardHeader className="pb-4 sm:pb-6">
+          <CardTitle className="text-center text-primary text-2xl sm:text-3xl lg:text-4xl font-bold">
+            {animatedTitle}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="px-4 sm:px-6 lg:px-8">
+          <form
+            className="space-y-4 sm:space-y-5 lg:space-y-6"
+            onSubmit={handleSubmit}
+          >
+            <Input
+              type="email"
