@@ -129,3 +129,45 @@ export default function SignUpPage() {
           >
             <Input
               type="email"
+              placeholder="Email"
+              className="bg-background/80 text-text border-border focus:ring-2 focus:ring-accent h-10 sm:h-11 lg:h-12 text-sm sm:text-base"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={isSigningUp}
+            />
+            <Input
+              type="password"
+              placeholder="Password (min 6 characters)"
+              className="bg-background/80 text-text border-border focus:ring-2 focus:ring-accent h-10 sm:h-11 lg:h-12 text-sm sm:text-base"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
+              disabled={isSigningUp}
+            />
+
+            <Button
+              type="submit"
+              variant="default"
+              className="w-full bg-accent text-background hover:bg-accent/80 transition-all duration-300 h-10 sm:h-11 lg:h-12 text-sm sm:text-base font-medium"
+              disabled={isSigningUp}
+            >
+              {isSigningUp ? "Creating Account..." : "Sign Up"}
+            </Button>
+
+            <p className="text-xs sm:text-sm text-center text-muted-foreground pt-2">
+              Already have an account?{" "}
+              <Link
+                href="/SignIn"
+                className="text-accent hover:underline font-medium"
+              >
+                Sign In
+              </Link>
+            </p>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
