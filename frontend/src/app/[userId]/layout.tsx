@@ -20,3 +20,26 @@ export default function UserLayout({
     const checkAuth = async () => {
       try {
         const { userId } = await params;
+
+        // Get stored uid from localStorage
+        const storedUid = localStorage.getItem("user_uid");
+        const token = localStorage.getItem("jwt_token");
+
+        // Check if user is authenticated and accessing correct uid route
+        if (!token || !storedUid) {
+          router.replace("/SignIn");
+          return;
+        }
+
+        // Check if the URL userId matches the authenticated user's uid
+        if (storedUid !== userId) {
+          router.replace("/SignIn");
+          return;
+        }
+
+        setIsAuthorized(true);
+      } catch (error) {
+        console.error("Auth check failed:", error);
+        router.replace("/SignIn");
+      } finally {
+        setIsLoading(false);
