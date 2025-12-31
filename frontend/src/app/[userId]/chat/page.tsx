@@ -31,3 +31,18 @@
       <div className="relative min-h-screen bg-background text-text overflow-hidden">
         <Pointer className="fill-accent" />
         <ToastContainer />
+
+        <div className="absolute top-6 left-4 z-10">
+          <Sidebar />
+        </div>
+
+        <main className="flex flex-col items-center px-4 gap-8 w-full">
+          <div className="w-full max-w-screen-lg">
+            <ChatPage />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  export default Page;
