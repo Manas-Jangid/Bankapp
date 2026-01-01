@@ -43,3 +43,21 @@ export default function UserLayout({
         router.replace("/SignIn");
       } finally {
         setIsLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, [params, router]);
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    <Loader />;
+  }
+
+  // Only render children if authorized
+  if (!isAuthorized) {
+    return null;
+  }
+
+  return <div>{children}</div>;
+}
