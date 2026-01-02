@@ -75,3 +75,54 @@ const Page = () => {
 
                 <TabsContent value="table">
                   <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Category</TableHead>
+                          <TableHead className="text-center">
+                            Score (1–10)
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {scores.map((score) => (
+                          <TableRow
+                            key={score.label}
+                            className="hover:bg-muted/40"
+                          >
+                            <TableCell>{score.label}</TableCell>
+                            <TableCell className="text-center font-semibold">
+                              {score.value}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="chart">
+                  <div className="h-72 sm:h-80 md:h-[24rem]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={scores} barCategoryGap={30}>
+                        <XAxis dataKey="label" tick={{ fontSize: 12 }} />
+                        <YAxis domain={[0, 10]} tickCount={6} />
+                        <Tooltip
+                          wrapperStyle={{ fontSize: "0.85rem" }}
+                          cursor={{ fill: "var(--muted)" }}
+                        />
+                        <Bar
+                          dataKey="value"
+                          fill="var(--accent)"
+                          radius={[8, 8, 0, 0]}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            )}
+
+            {progressData?.assessment && (
+              <div className="mt-8 space-y-6">
+                <div className="p-4 border border-border rounded-xl bg-muted/50 text-sm text-muted-foreground">
