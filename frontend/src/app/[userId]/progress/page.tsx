@@ -126,3 +126,44 @@ const Page = () => {
             {progressData?.assessment && (
               <div className="mt-8 space-y-6">
                 <div className="p-4 border border-border rounded-xl bg-muted/50 text-sm text-muted-foreground">
+                  <strong className="text-primary block mb-1">
+                    Assessment:
+                  </strong>
+                  {progressData.assessment}
+                </div>
+
+                <div className="p-4 rounded-xl bg-background/70 border border-border text-sm text-muted-foreground">
+                  <p>
+                    <span className="text-accent font-semibold">
+                      How we evaluate you:
+                    </span>{" "}
+                    We use your chat history with our AI therapist to analyze
+                    emotional regulation, self-awareness, coping strategies,
+                    goal orientation, and overall well-being. Each session
+                    contributes to this evaluation using evidence-based mental
+                    health frameworks like CBT, DBT, and motivational
+                    interviewing.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-muted/40 border border-border text-sm text-muted-foreground">
+                  <p>
+                    <span className="text-accent font-semibold">
+                      Understanding the 1–10 Scale:
+                    </span>{" "}
+                    Each dimension is rated from 1 (low/early stage) to 10
+                    (excellent/mastered). These scores reflect emotional tone,
+                    self-reflection, and progress over time. Use these insights
+                    as motivation, not judgment.
+                  </p>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+};
+
+export default Page;
