@@ -26,3 +26,14 @@ export default function RootLayout({
 }>) {
 
   return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-300`}
+      >
+        <ThemeProvider>
+          <div className="min-h-screen w-full">{children}</div>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
